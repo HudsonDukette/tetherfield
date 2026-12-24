@@ -1,0 +1,696 @@
+{
+  "1": {
+    "route": [
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 4.85,
+    "keyboardOk": true
+  },
+  "2": {
+    "route": [
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 6,
+    "keyboardOk": true
+  },
+  "3": {
+    "route": [
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": -1
+      },
+      {
+        "anchor": 2,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 10.6,
+    "keyboardOk": true
+  },
+  "4": {
+    "route": [
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": -1
+      },
+      {
+        "anchor": 2,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 11.12,
+    "keyboardOk": true
+  },
+  "5": {
+    "route": [
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": -1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 11.88,
+    "keyboardOk": true
+  },
+  "6": {
+    "route": [
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 11.9,
+    "keyboardOk": true
+  },
+  "7": {
+    "route": [
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": -1
+      },
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 10.5,
+    "keyboardOk": true
+  },
+  "8": {
+    "route": [
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 11.6,
+    "keyboardOk": true
+  },
+  "9": {
+    "route": [
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 11.58,
+    "keyboardOk": true
+  },
+  "10": {
+    "route": [
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": -1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 12.32,
+    "keyboardOk": true
+  },
+  "11": {
+    "route": [
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": -1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 11.27,
+    "keyboardOk": true
+  },
+  "12": {
+    "route": [
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": -1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 11.9,
+    "keyboardOk": true
+  },
+  "13": {
+    "route": [
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": -1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 13.67,
+    "keyboardOk": false
+  },
+  "14": {
+    "route": [
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": -1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 13.23,
+    "keyboardOk": true
+  },
+  "15": {
+    "route": [
+      {
+        "anchor": 4,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": -1
+      },
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 13.03,
+    "keyboardOk": true
+  },
+  "16": {
+    "route": [
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": -1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 140,
+      "b": 52
+    },
+    "pilotTime": 10.82,
+    "keyboardOk": true
+  },
+  "17": {
+    "route": [
+      {
+        "anchor": 4,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 13.52,
+    "keyboardOk": true
+  },
+  "18": {
+    "route": [
+      {
+        "anchor": 4,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 13.53,
+    "keyboardOk": true
+  },
+  "19": {
+    "route": [
+      {
+        "anchor": 4,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 1
+      },
+      {
+        "anchor": 5,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 14.77,
+    "keyboardOk": false
+  },
+  "20": {
+    "route": [
+      {
+        "anchor": 3,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 13.42,
+    "keyboardOk": true
+  },
+  "21": {
+    "route": [
+      {
+        "anchor": 5,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 15.28,
+    "keyboardOk": true
+  },
+  "22": {
+    "route": [
+      {
+        "anchor": 3,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 13.58,
+    "keyboardOk": true
+  },
+  "23": {
+    "route": [
+      {
+        "anchor": 5,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 16.43,
+    "keyboardOk": true
+  },
+  "24": {
+    "route": [
+      {
+        "anchor": 5,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": -1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 16.05,
+    "keyboardOk": true
+  },
+  "25": {
+    "route": [
+      {
+        "anchor": 5,
+        "sideOut": 1
+      },
+      {
+        "anchor": 0,
+        "sideOut": 1
+      },
+      {
+        "anchor": 1,
+        "sideOut": 1
+      },
+      {
+        "anchor": 2,
+        "sideOut": 1
+      },
+      {
+        "anchor": 3,
+        "sideOut": 1
+      },
+      {
+        "anchor": 4,
+        "sideOut": 0
+      }
+    ],
+    "params": {
+      "attachDist": 150,
+      "b": 56
+    },
+    "pilotTime": 14.28,
+    "keyboardOk": false
+  }
+}
