@@ -11,129 +11,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { startServer } from './serve.mjs';
-import { aimError, wrapAngle } from '../js/physics.js';
+import { wrapAngle } from '../js/physics.js';
 import { LEVELS } from '../js/levels.js';
 import routes from './routes.json' with { type: 'json' };
+import { flyLevel as fly } from './lib/fly.mjs';
 
-const W = 1600;
-const H = 900;
 const MIN_ROPE = 70;
 const MAX_ROPE = 680;
-const MIN_SWING = 0.8;
-const RELEASE_TOL = 0.03;
-const LEAD = 0.02; // seconds of reaction-time lead for the release
 
 const ctx = { server: null, url: '', browser: null, page: null, errors: [], pageErrors: [], foreignRequests: [] };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const state = () => ctx.page.evaluate(() => window.Tetherfield.state());
 
-function aimPointFor(level, route, k, b) {
-  const cur = route[k];
-  if (k + 1 >= route.length) return { x: level.gate.x, y: level.gate.y };
-  const A = level.anchors[cur.anchor];
-  const G = level.anchors[route[k + 1].anchor];
-  const dx = G.x - A.x;
-  const dy = G.y - A.y;
-  const d = Math.hypot(dx, dy) || 1;
-  return { x: G.x + (-dy / d) * cur.sideOut * b, y: G.y + (dx / d) * cur.sideOut * b };
-}
-
-async function canvasPoint(x, y) {
-  const rect = await ctx.page.evaluate(() => {
-    const r = document.getElementById('game').getBoundingClientRect();
-    return { left: r.left, top: r.top, width: r.width, height: r.height };
-  });
-  return { x: rect.left + (x / W) * rect.width, y: rect.top + (y / H) * rect.height };
-}
-
-// Fly a level with the recorded route, using real keyboard or mouse input.
-// Returns the final state snapshot (screen 'clear' expected).
-async function flyLevel(levelId, mode, timeoutMs = 45000) {
-  const page = ctx.page;
-  const rec = routes[levelId];
-  const level = LEVELS[levelId - 1];
-  const route = rec.route;
-  assert.ok(rec, `route for level ${levelId}`);
-  if (mode === 'key') assert.ok(rec.keyboardOk, `keyboard mode route for level ${levelId}`);
-
-  let stage = 0;
-  let holding = false;
-  let attachT = null;
-  let cursorStage = -1;
-  const t0 = Date.now();
-
-  const waitForState = async (pred, ms = 1000) => {
-    const until = Date.now() + ms;
-    while (Date.now() < until) {
-      const st = await state();
-      if (pred(st)) return st;
-      await sleep(1);
-    }
-    return null;
-  };
-
-  const press = async (anchorIdx) => {
-    if (mode === 'key') await page.keyboard.down('Space');
-    else await page.mouse.down();
-    // Input events and page state reads use different channels, so wait for the tether to bite.
-    const st = await waitForState((s) => !s.level || s.screen !== 'play' || s.level.state !== 'run' || s.level.probe.anchor === anchorIdx, 1200);
-    if (!st) throw new Error(`tether did not attach to anchor ${anchorIdx}`);
-    holding = true;
-    attachT = null;
-  };
-  const release = async () => {
-    if (mode === 'key') await page.keyboard.up('Space');
-    else await page.mouse.up();
-    const st = await waitForState((s) => !s.level || s.screen !== 'play' || s.level.state !== 'run' || s.level.probe.anchor === -1, 1200);
-    if (!st) throw new Error('tether did not let go');
-    holding = false;
-    attachT = null;
-  };
-
-  try {
-    while (true) {
-      if (Date.now() - t0 > timeoutMs) throw new Error(`autopilot timeout at stage ${stage}`);
-      const st = await state();
-      if (!st.level || st.screen !== 'play') return st;
-      const lv = st.level;
-      if (lv.state !== 'run') return st;
-      const p = lv.probe;
-
-      if (holding) {
-        if (p.anchor !== route[stage].anchor) throw new Error(`tether is on anchor ${p.anchor}, wanted ${route[stage].anchor}`);
-        if (attachT === null) attachT = lv.time;
-        const swing = (lv.time - attachT) * Math.abs(p.omega) + 0.02;
-        const aim = aimPointFor(level, route, stage, rec.params.b);
-        const err = aimError(p, aim.x, aim.y);
-        const threshold = Math.max(RELEASE_TOL, Math.abs(p.omega) * LEAD);
-        if (swing >= MIN_SWING && err <= threshold) {
-          await release();
-          stage++;
-          cursorStage = -1;
-        }
-      } else if (stage < route.length) {
-        const anchorIdx = route[stage].anchor;
-        const A = level.anchors[anchorIdx];
-        if (mode === 'mouse' && cursorStage !== stage) {
-          const pt = await canvasPoint(A.x, A.y);
-          await page.mouse.move(pt.x, pt.y);
-          await page.mouse.move(pt.x, pt.y);
-          cursorStage = stage;
-        }
-        const d = Math.hypot(p.x - A.x, p.y - A.y);
-        if (d <= rec.params.attachDist && d >= MIN_ROPE + 8) {
-          await press(anchorIdx);
-        }
-      }
-      // stage === route.length and free: glide into the gate.
-    }
-  } finally {
-    if (holding) {
-      if (mode === 'key') await page.keyboard.up('Space').catch(() => {});
-      else await page.mouse.up().catch(() => {});
-    }
-  }
-}
+const flyLevel = (levelId, mode, timeoutMs) => fly({ page: ctx.page, state, LEVELS, routes, levelId, mode, timeoutMs });
 
 before(async () => {
   const started = await startServer(0);
@@ -232,7 +122,7 @@ test('R restarts the current level with a fresh timer', async () => {
 test('scripted keyboard run clears level 1, saves a best time, and advances to level 2', async () => {
   const page = ctx.page;
   const final = await flyLevel(1, 'key');
-  assert.equal(final.screen, 'clear', `expected clear screen, got ${final.screen}`);
+  assert.equal(final.screen, 'clear', `expected clear screen, got ${final.screen} (${final.level && final.level.state}, ${final.level && final.level.deadCause})`);
   assert.equal(final.level.state, 'clear', 'level state is clear');
   assert.equal(final.level.id, 1);
   assert.ok(final.level.time <= LEVELS[0].par, `pilot time ${final.level.time.toFixed(2)}s is under par ${LEVELS[0].par}s`);
