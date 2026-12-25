@@ -731,7 +731,12 @@ window.addEventListener('keyup', (e) => {
   }
 });
 
-window.addEventListener('blur', () => { G.input.held = false; G.input.pointerId = null; });
+window.addEventListener('blur', () => {
+  G.input.held = false;
+  G.input.pointerId = null;
+  // Losing focus (another window, an alt-tab) pauses a run so the probe is not lost.
+  if (isPlaying()) pauseGame();
+});
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && isPlaying()) pauseGame();
@@ -1520,7 +1525,7 @@ function stateSnapshot() {
 }
 
 window.Tetherfield = {
-  version: '1.0.0',
+  version: '1.1.0',
   W, H, LEVEL_COUNT,
   state: stateSnapshot,
   startLevel(id) { startLevel(Number(id) - 1, true); },

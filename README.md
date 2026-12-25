@@ -28,6 +28,8 @@ Then open the address it prints (default `http://localhost:3003`). Any other sta
 
 Other keys: **P** or **Esc** pause, **R** restart the level, **M** mute sound. The Pause, Restart and Sound buttons are in the top bar.
 
+If you switch tabs or another window takes focus, the run pauses by itself. Resume from the pause menu when you come back.
+
 ## How it plays
 
 - A free probe keeps its speed. Space has no drag and no gravity.

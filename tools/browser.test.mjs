@@ -144,6 +144,7 @@ test('scripted keyboard run clears level 1, saves a best time, and advances to l
     return s.screen === 'play' && s.level && s.level.id === 2 && s.level.state === 'run';
   }, null, { timeout: 2000 });
   assert.equal(await page.isVisible('#screen-clear'), false);
+  await page.waitForFunction(() => document.getElementById('hud-mode').textContent === 'LEVEL 02 / 25', null, { timeout: 1500 });
   assert.equal(await page.locator('#hud-mode').textContent(), 'LEVEL 02 / 25');
   assert.equal(await page.locator('#hud-name').textContent(), LEVELS[1].name);
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tetherfield.save.v1')));
@@ -180,6 +181,19 @@ test('pause menu, resume, and the mute button work', async () => {
   assert.equal(unmuted.saved.muted, false);
   assert.equal(await page.locator('#btn-mute').getAttribute('aria-pressed'), 'false');
   assert.equal(ctx.errors.length, 0, `console errors: ${ctx.errors.join(' | ')}`);
+});
+
+test('losing window focus pauses the run and Escape resumes it', async () => {
+  const page = ctx.page;
+  assert.equal((await state()).screen, 'play');
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.waitForFunction(() => window.Tetherfield.state().screen === 'pause', null, { timeout: 1500 });
+  const pausedTime = (await state()).level.time;
+  await sleep(250);
+  assert.equal((await state()).level.time, pausedTime, 'timer is frozen after focus loss');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.Tetherfield.state().screen === 'play', null, { timeout: 1500 });
+  assert.equal((await state()).level.id, 2, 'same level continues after resume');
 });
 
 test('level 10: mouse aiming clears the level and unlocks Endless mode', async () => {
@@ -287,6 +301,7 @@ test('drifting off the field causes a death and an automatic restart on the same
   await page.waitForFunction(() => window.Tetherfield.state().level.state === 'dead', null, { timeout: 9000 });
   const dead = await state();
   assert.equal(dead.level.deadCause, 'drift');
+  await page.waitForFunction(() => document.getElementById('hud-mode').textContent === 'LEVEL 01 / 25', null, { timeout: 1500 });
   assert.equal(await page.locator('#hud-mode').textContent(), 'LEVEL 01 / 25');
   // Automatic restart after the short death beat.
   await page.waitForFunction(() => {
